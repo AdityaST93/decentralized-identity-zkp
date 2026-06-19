@@ -1,0 +1,64 @@
+Decentralized Identity (DID) with Zero Knowledge Proofs
+Project Structure
+=======================================================
+
+.
+├── contracts/
+│   ├── Diamond.sol                 Minimal EIP-2535 diamond (selector -> facet routing)
+│   ├── facets/
+│   │   ├── DIDFacet.sol            Create / read DID hash
+│   │   ├── CredentialFacet.sol     Issue / read credential hash
+│   │   └── VerificationFacet.sol   Record / read proof result
+│   └── libraries/
+│       └── LibAppStorage.sol       Shared diamond storage struct
+│
+├── circuits/
+│   └── ageProof.circom             Groth16 circuit: prove age >= threshold (18)
+│
+├── scripts/
+│   ├── deploy.js                   Deploy diamond + facets to BNB Testnet
+│   └── buildCircuit.js             Compile circuit + Groth16 trusted setup
+│
+├── backend/
+│   ├── server.js                   Express app entry (port 4000)
+│   ├── routes.js                   REST API routes
+│   ├── services.js                 DID/credential logic + ZK proof/verify
+│   ├── users.json                  DID store (JSON)
+│   └── credentials.json            Credential store (JSON)
+│
+├── frontend/
+│   ├── index.html
+│   └── src/
+│       ├── main.jsx                React entry + router
+│       ├── App.jsx                 Layout, navigation, MetaMask connect
+│       ├── index.css               Tailwind entry
+│       └── pages/
+│           ├── Home.jsx
+│           ├── CreateDID.jsx
+│           ├── IssueCredential.jsx
+│           ├── GenerateProof.jsx
+│           └── VerifyProof.jsx
+│
+├── hardhat.config.js               Hardhat + BNB Testnet network config
+├── vite.config.js                  Vite config + /api proxy to backend
+├── tailwind.config.js              Tailwind content paths
+├── postcss.config.js               Tailwind + autoprefixer
+├── .env.example                    Environment template (no secrets)
+├── .gitignore
+├── package.json                    Scripts + dependencies
+├── PROJECT_STRUCTURE.txt           This file
+├── FINAL_REPORT.md                 Build/verification report
+├── LICENSE                         MIT License
+└── README.md                       Project documentation
+
+Run commands
+------------
+npm install            Install dependencies
+npx hardhat compile    Compile smart contracts
+npm run build:circuit  (Optional) build the ZK circuit (needs circom)
+npm run dev            Run backend (:4000) + frontend (:5173)
+
+Notes
+-----
+- circom is optional. Without it, the backend runs in demo mode.
+- node_modules, artifacts, cache, dist and .env are git-ignored.

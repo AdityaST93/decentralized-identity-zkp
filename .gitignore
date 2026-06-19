@@ -1,0 +1,11 @@
+node_modules/
+package-lock.json
+artifacts/
+cache/
+dist/
+build/
+coverage/
+.env
+circuits/build/
+.claude/
+*.log
